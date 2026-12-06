@@ -65,18 +65,25 @@ def create_spark_session(
     """Bangun SparkSession lokal yang stabil untuk baca/tulis Parquet di Windows."""
     _, hadoop_bin = _configure_environment()
     hadoop_bin_slash = hadoop_bin.replace("\\", "/")
+    spark_tmp = PROJECT_ROOT / "data" / ".spark_tmp"
+    spark_tmp.mkdir(parents=True, exist_ok=True)
+    spark_tmp_slash = str(spark_tmp).replace("\\", "/")
 
     spark = (
         SparkSession.builder.appName(app_name)
         .master("local[*]")
         .config("spark.driver.host", "127.0.0.1")
         .config("spark.driver.bindAddress", "127.0.0.1")
+        .config("spark.local.dir", str(spark_tmp))
         .config("spark.driver.memory", driver_memory)
         .config("spark.sql.shuffle.partitions", str(shuffle_partitions))
         .config("spark.sql.parquet.compression.codec", "snappy")
         .config("spark.sql.adaptive.enabled", "true")
         .config("spark.ui.showConsoleProgress", "false")
-        .config("spark.driver.extraJavaOptions", f"-Djava.library.path={hadoop_bin_slash}")
+        .config(
+            "spark.driver.extraJavaOptions",
+            f"-Djava.library.path={hadoop_bin_slash} -Djava.io.tmpdir={spark_tmp_slash}",
+        )
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("ERROR")

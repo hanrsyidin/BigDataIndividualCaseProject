@@ -1,0 +1,217 @@
+{
+  "raw_csv_path": "data/raw/sparcs_2021_raw.csv",
+  "raw_parquet_path": "data/raw/sparcs_2021_raw.parquet",
+  "row_count_csv": 2135260,
+  "row_count_parquet": 2135260,
+  "column_count": 33,
+  "parquet_part_files": 12,
+  "raw_csv_bytes": 831143241,
+  "raw_csv_mb_decimal": 831.14,
+  "raw_parquet_bytes": 64915180,
+  "raw_parquet_mb_decimal": 64.92,
+  "space_saved_pct": 92.19,
+  "csv_read_count_sec": 10.32,
+  "parquet_write_sec": 11.51,
+  "column_mapping": {
+    "Hospital Service Area": "hospital_service_area",
+    "Hospital County": "hospital_county",
+    "Operating Certificate Number": "operating_certificate_number",
+    "Permanent Facility Id": "permanent_facility_id",
+    "Facility Name": "facility_name",
+    "Age Group": "age_group",
+    "Zip Code - 3 digits": "zip_code_3_digits",
+    "Gender": "gender",
+    "Race": "race",
+    "Ethnicity": "ethnicity",
+    "Length of Stay": "length_of_stay",
+    "Type of Admission": "type_of_admission",
+    "Patient Disposition": "patient_disposition",
+    "Discharge Year": "discharge_year",
+    "CCSR Diagnosis Code": "ccsr_diagnosis_code",
+    "CCSR Diagnosis Description": "ccsr_diagnosis_description",
+    "CCSR Procedure Code": "ccsr_procedure_code",
+    "CCSR Procedure Description": "ccsr_procedure_description",
+    "APR DRG Code": "apr_drg_code",
+    "APR DRG Description": "apr_drg_description",
+    "APR MDC Code": "apr_mdc_code",
+    "APR MDC Description": "apr_mdc_description",
+    "APR Severity of Illness Code": "apr_severity_of_illness_code",
+    "APR Severity of Illness Description": "apr_severity_of_illness_description",
+    "APR Risk of Mortality": "apr_risk_of_mortality",
+    "APR Medical Surgical Description": "apr_medical_surgical_description",
+    "Payment Typology 1": "payment_typology_1",
+    "Payment Typology 2": "payment_typology_2",
+    "Payment Typology 3": "payment_typology_3",
+    "Birth Weight": "birth_weight",
+    "Emergency Department Indicator": "emergency_department_indicator",
+    "Total Charges": "total_charges",
+    "Total Costs": "total_costs"
+  },
+  "schema_fields": [
+    {
+      "name": "hospital_service_area",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "hospital_county",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "operating_certificate_number",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "permanent_facility_id",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "facility_name",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "age_group",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "zip_code_3_digits",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "gender",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "race",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "ethnicity",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "length_of_stay",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "type_of_admission",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "patient_disposition",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "discharge_year",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "ccsr_diagnosis_code",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "ccsr_diagnosis_description",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "ccsr_procedure_code",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "ccsr_procedure_description",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "apr_drg_code",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "apr_drg_description",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "apr_mdc_code",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "apr_mdc_description",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "apr_severity_of_illness_code",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "apr_severity_of_illness_description",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "apr_risk_of_mortality",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "apr_medical_surgical_description",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "payment_typology_1",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "payment_typology_2",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "payment_typology_3",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "birth_weight",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "emergency_department_indicator",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "total_charges",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "total_costs",
+      "type": "string",
+      "nullable": true
+    }
+  ]
+}
