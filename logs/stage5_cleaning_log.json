@@ -1,0 +1,229 @@
+{
+  "profiling_before": {
+    "rows": 2135260,
+    "columns": 33,
+    "missing_cells_total": 6055545,
+    "missing_pct_overall": 8.5939,
+    "core_missing_pct": 0.0194,
+    "los_120_plus_count": 1575,
+    "currency_format_issues": 0,
+    "missing_by_column": {
+      "hospital_service_area": {
+        "missing_count": 5214,
+        "missing_pct": 0.2442
+      },
+      "hospital_county": {
+        "missing_count": 5214,
+        "missing_pct": 0.2442
+      },
+      "operating_certificate_number": {
+        "missing_count": 6663,
+        "missing_pct": 0.312
+      },
+      "permanent_facility_id": {
+        "missing_count": 5214,
+        "missing_pct": 0.2442
+      },
+      "facility_name": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "age_group": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "zip_code_3_digits": {
+        "missing_count": 40246,
+        "missing_pct": 1.8848
+      },
+      "gender": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "race": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "ethnicity": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "length_of_stay": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "type_of_admission": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "patient_disposition": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "discharge_year": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "ccsr_diagnosis_code": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "ccsr_diagnosis_description": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "ccsr_procedure_code": {
+        "missing_count": 583187,
+        "missing_pct": 27.3122
+      },
+      "ccsr_procedure_description": {
+        "missing_count": 583187,
+        "missing_pct": 27.3122
+      },
+      "apr_drg_code": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "apr_drg_description": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "apr_mdc_code": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "apr_mdc_description": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "apr_severity_of_illness_code": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "apr_severity_of_illness_description": {
+        "missing_count": 589,
+        "missing_pct": 0.0276
+      },
+      "apr_risk_of_mortality": {
+        "missing_count": 589,
+        "missing_pct": 0.0276
+      },
+      "apr_medical_surgical_description": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "payment_typology_1": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "payment_typology_2": {
+        "missing_count": 1097001,
+        "missing_pct": 51.3755
+      },
+      "payment_typology_3": {
+        "missing_count": 1803108,
+        "missing_pct": 84.4444
+      },
+      "birth_weight": {
+        "missing_count": 1925333,
+        "missing_pct": 90.1686
+      },
+      "emergency_department_indicator": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "total_charges": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "total_costs": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    }
+  },
+  "validation_rules": [
+    {
+      "no": 1,
+      "rule": "Kelengkapan kolom wajib klinis, fasilitas, dan finansial",
+      "dimension": "Kelengkapan",
+      "violations_found": 5798,
+      "handling": "Hapus baris yang memiliki nilai NULL pada 14 kolom wajib inti; kolom opsional (prosedur/pembayar sekunder/berat lahir) diimputasi 'Unknown' atau 'Not Applicable'.",
+      "reason": "Baris tanpa biaya, lama rawat, atau tingkat keparahan tidak dapat dianalisis secara valid; sedangkan ketiadaan pembayar sekunder atau berat lahir pada pasien dewasa merupakan Missing By Design.",
+      "impact_rows": 5798,
+      "imputed_rows_optional": 2113439
+    },
+    {
+      "no": 2,
+      "rule": "Tidak ada baris duplikat identik penuh pada seluruh atribut",
+      "dimension": "Keunikan",
+      "violations_found": 4097,
+      "handling": "Penghapusan baris duplikat eksak menggunakan dropDuplicates() setelah normalisasi spasi.",
+      "reason": "Menghindari penghitungan ganda (double counting) pada agregasi total kasus dan total biaya rumah sakit.",
+      "impact_rows": 4097
+    },
+    {
+      "no": 3,
+      "rule": "Nilai numerik dalam rentang medis & finansial wajar (LOS >= 1, Charges > 0, Costs > 0, Severity 1-4)",
+      "dimension": "Validitas",
+      "violations_found": 0,
+      "handling": "Filter baris di luar rentang valid (biaya/tagihan <= 0 atau Severity = 0) serta beri flag is_ccr_extreme_outlier untuk CCR < 0.01 atau > 5.0.",
+      "reason": "Biaya atau lama rawat nol/negatif dan tingkat keparahan tidak terklasifikasi (kode 0) merusak rasio efisiensi dan evaluasi klinis.",
+      "impact_rows": 0,
+      "flagged_ccr_outliers": 88
+    },
+    {
+      "no": 4,
+      "rule": "Konsistensi format angka biaya (USD) dan konversi sensor kanan Length of Stay ('120 +')",
+      "dimension": "Konsistensi",
+      "violations_found": 1575,
+      "handling": "Hapus simbol/pemisah ribuan pada kolom biaya (cast double) dan petakan '120 +' ke integer 120 dengan flag boolean is_los_capped_120plus.",
+      "reason": "Menjamin satuan konsisten (hari untuk LOS, USD untuk Charges/Costs) tanpa kehilangan informasi pasien rawat panjang yang disensor pada 120+ hari.",
+      "impact_rows": 1575
+    },
+    {
+      "no": 5,
+      "rule": "Standardisasi spasi berlebih dan kapitalisasi indikator kategorikal (IGD Y/N, Gender M/F/U)",
+      "dimension": "Konsistensi",
+      "violations_found": 0,
+      "handling": "Trim spasi awal/akhir seluruh kolom teks dan konversi huruf kapital seragam pada emergency_department_indicator dan gender.",
+      "reason": "Mencegah pemecahan kategori yang sama akibat spasi atau perbedaan huruf besar/kecil saat agregasi GROUP BY.",
+      "impact_rows": 0
+    },
+    {
+      "no": 6,
+      "rule": "Imputasi eksplisit atribut non-wajib & teredaksi privasi HIPAA",
+      "dimension": "Kelengkapan",
+      "violations_found": 2113439,
+      "handling": "Mengisi nilai kosong pada kolom wilayah teredaksi ('Unknown') dan kolom khusus subpopulasi seperti birth_weight/payment_typology_2_3 ('Not Applicable').",
+      "reason": "Menghilangkan nilai NULL tersisa sehingga kueri analitik dan dasbor tidak membuang catatan pasien dewasa secara keliru.",
+      "impact_rows": 2113439
+    }
+  ],
+  "quality_metrics_comparison": {
+    "rows_before": 2135260,
+    "rows_after": 2125365,
+    "rows_removed_total": 9895,
+    "retention_pct": 99.54,
+    "missing_pct_before": 8.5939,
+    "missing_pct_after": 0.0,
+    "core_missing_pct_before": 0.0194,
+    "core_missing_pct_after": 0.0,
+    "duplicates_before": 4097,
+    "duplicates_after": 0,
+    "out_of_range_before": 0,
+    "out_of_range_after": 0,
+    "data_size_mb_before": 64.92,
+    "data_size_mb_after": 61.61
+  },
+  "scalability_metrics": {
+    "tool": "PySpark 3.5.3 (local[*], driver_memory=4g)",
+    "elapsed_sec": 124.24,
+    "python_driver_rss_mb": 49.5,
+    "spark_partitions_input": 12,
+    "spark_shuffle_partitions": 16,
+    "clean_partition_key": "hospital_service_area",
+    "hsa_partitions_count": 8,
+    "raw_csv_sha256_verified": true
+  }
+}
