@@ -1,0 +1,94 @@
+{
+  "analytics_table_name": "sparcs_2021_analytics",
+  "analytics_path": "data/analytics/sparcs_2021_analytics.parquet",
+  "granularity": "Satu baris mewakili satu episode pemulangan pasien rawat inap (inpatient discharge) unik di Negara Bagian New York tahun 2021 yang telah lulus validasi kualitas.",
+  "analytics_rows": 2125365,
+  "analytics_cols": 49,
+  "analytics_size_mb": 121.16,
+  "partition_by": [
+    "hospital_service_area"
+  ],
+  "sort_within_partitions": [
+    "apr_severity_of_illness_code",
+    "type_of_admission"
+  ],
+  "join_reference": {
+    "table": "data/reference/ny_hsa_region_ref.csv",
+    "join_key": "hospital_service_area",
+    "join_type": "LEFT JOIN (Broadcast Hash Join)",
+    "unmatched_rows": 0,
+    "match_rate_pct": 100.0,
+    "ref_regions_count": 8
+  },
+  "derived_features": [
+    {
+      "name": "cost_to_charge_ratio",
+      "formula": "total_costs / total_charges",
+      "purpose": "Mengukur rasio efisiensi biaya aktual rumah sakit terhadap tarif tagihan."
+    },
+    {
+      "name": "markup_ratio",
+      "formula": "total_charges / total_costs",
+      "purpose": "Mengukur tingkat markup tarif tagihan atas biaya produksi layanan."
+    },
+    {
+      "name": "charge_per_day",
+      "formula": "total_charges / length_of_stay",
+      "purpose": "Menilai intensitas tagihan harian pasien."
+    },
+    {
+      "name": "cost_per_day",
+      "formula": "total_costs / length_of_stay",
+      "purpose": "Menilai beban biaya aktual harian terlepas dari durasi rawat."
+    },
+    {
+      "name": "los_category",
+      "formula": "Pendek (1-2), Sedang (3-6), Panjang (7-14), Sangat Panjang (>=15)",
+      "purpose": "Segmentasi durasi rawat inap untuk profil kapasitas tempat tidur."
+    },
+    {
+      "name": "is_long_stay",
+      "formula": "1 jika length_of_stay >= 7 else 0",
+      "purpose": "Variabel target klasifikasi biner pada PySpark MLlib dan KPI Long Stay."
+    },
+    {
+      "name": "is_ed_visit",
+      "formula": "1 jika emergency_department_indicator == 'Y' else 0",
+      "purpose": "Indikator numerik untuk menghitung rasio kunjungan masuk melalui IGD."
+    },
+    {
+      "name": "is_expired",
+      "formula": "1 jika patient_disposition == 'Expired' else 0",
+      "purpose": "Indikator mortalitas selama perawatan rawat inap (in-hospital mortality)."
+    },
+    {
+      "name": "age_group_order",
+      "formula": "1 (0-17) sampai 5 (70 or Older)",
+      "purpose": "Pengurutan kronologis kelompok usia pada query SQL dan grafik."
+    }
+  ],
+  "serving_cubes": {
+    "cube_main_rows": 33486,
+    "cube_main_total_cases": 2125365,
+    "files": {
+      "cube_facility_hsa.parquet": {
+        "size_bytes": 21567,
+        "size_mb": 0.0216
+      },
+      "cube_main.parquet": {
+        "size_bytes": 1807224,
+        "size_mb": 1.8072
+      },
+      "cube_mdc.parquet": {
+        "size_bytes": 516630,
+        "size_mb": 0.5166
+      },
+      "cube_severity_mortality.parquet": {
+        "size_bytes": 152327,
+        "size_mb": 0.1523
+      }
+    },
+    "total_size_mb": 2.498
+  },
+  "elapsed_sec": 77.51
+}

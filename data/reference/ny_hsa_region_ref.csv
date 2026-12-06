@@ -1,0 +1,9 @@
+hospital_service_area,hsa_code,region_class,population_2020,area_sq_miles,pop_density_per_sq_mile
+New York City,HSA07,Urban Metro,8804190,300.5,29298.5
+Long Island,HSA08,Suburban-Mixed,2921694,1197.0,2440.8
+Hudson Valley,HSA06,Suburban-Mixed,2380829,4295.0,554.3
+Western NY,HSA01,Suburban-Mixed,1526184,6418.0,237.8
+Capital/Adirond,HSA05,Rural-Upstate,1465671,14705.0,99.7
+Central NY,HSA03,Rural-Upstate,1375355,11452.0,120.1
+Finger Lakes,HSA02,Suburban-Mixed,1247472,5205.0,239.7
+Southern Tier,HSA04,Rural-Upstate,479854,3554.0,135.0
