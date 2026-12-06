@@ -1,0 +1,51 @@
+{
+  "benchmark_query_desc": "Agregasi kasus keparahan tinggi (Severity >= 3) di New York City per APR MDC dan Type of Admission (3x repetisi per skenario).",
+  "nyc_partition_disk_mb": 54.62,
+  "csv_full_disk_mb": 831.14,
+  "io_reduction_pct": 93.43,
+  "scenarios": [
+    {
+      "scenario": "Sebelum Optimasi (CSV Full Scan 33 Kolom)",
+      "technique": "CSV mentah tanpa partisi, tanpa column pruning, parsing string on-the-fly",
+      "data_scanned_mb": 831.14,
+      "avg_exec_sec": 5.95,
+      "min_exec_sec": 2.735,
+      "max_exec_sec": 11.722,
+      "runs_sec": [
+        11.722,
+        3.392,
+        2.735
+      ],
+      "speedup_vs_csv": 1.0
+    },
+    {
+      "scenario": "Sesudah Optimasi (Parquet + Partition & Column Pruning)",
+      "technique": "Parquet Snappy + partisi hospital_service_area + sort + pilih 6 kolom",
+      "data_scanned_mb": 54.62,
+      "projected_col_io_mb": 5.69,
+      "avg_exec_sec": 1.079,
+      "min_exec_sec": 0.602,
+      "max_exec_sec": 2.006,
+      "runs_sec": [
+        2.006,
+        0.63,
+        0.602
+      ],
+      "speedup_vs_csv": 5.51
+    },
+    {
+      "scenario": "Sesudah Optimasi + In-Memory Cache (Query Iteratif)",
+      "technique": "Parquet terpartisi + column pruning + Spark DataFrame .cache()",
+      "data_scanned_mb": 0.0,
+      "avg_exec_sec": 0.553,
+      "min_exec_sec": 0.437,
+      "max_exec_sec": 0.656,
+      "runs_sec": [
+        0.656,
+        0.437,
+        0.566
+      ],
+      "speedup_vs_csv": 10.76
+    }
+  ]
+}
