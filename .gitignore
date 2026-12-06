@@ -22,3 +22,8 @@ derby.log
 .streamlit/secrets.toml
 *.pem
 *.key
+
+# Catatan pribadi lokal (tidak diunggah ke GitHub)
+docs/PANDUAN_PRESENTASI_DAN_VIVA.md
+scripts/build_presentation_pptx.py
+report/presentasi_big_data_sparcs2021.pptx
