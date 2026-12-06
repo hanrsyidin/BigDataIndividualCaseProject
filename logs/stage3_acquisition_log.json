@@ -1,0 +1,35 @@
+{
+  "acquired_at": "2026-12-06T17:51:44+07:00",
+  "source_url": "https://health.data.ny.gov/api/views/tg3i-cinn/rows.csv?accessType=DOWNLOAD",
+  "landing_page_url": "https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/tg3i-cinn",
+  "raw_file_path": "data/raw/sparcs_2021_raw.csv",
+  "sha256": "795b18fb2c91d43637214a754acd15a4ebdcda370558581676e08c809f517ff8",
+  "download_info": {
+    "status": "skipped_existing",
+    "elapsed_sec": 0.0,
+    "size_bytes": 831143241,
+    "content_type": "text/csv (cached)"
+  },
+  "file_size_bytes": 831143241,
+  "file_size_mb_decimal": 831.14,
+  "file_size_mib": 792.64,
+  "row_count_raw": 2135260,
+  "column_count_raw": 33,
+  "scan_elapsed_sec": 27.33,
+  "initial_scope_filters": [
+    {
+      "filter": "Filter tahun pemulangan (Discharge Year == 2021)",
+      "reason": "Memastikan seluruh catatan berada dalam cakupan tahun kalender 2021; data mentah asli tetap tidak diubah.",
+      "rows_before": 2135260,
+      "rows_removed": 0,
+      "rows_after": 2135260,
+      "size_mb_before": 831.14
+    },
+    {
+      "filter": "Retensi seluruh 33 kolom pada lapisan Raw",
+      "reason": "Seluruh 33 atribut dipertahankan utuh pada lapisan Raw agar audit kualitas dan garis keturunan data (data lineage) tetap lengkap sebelum tahap pembersihan.",
+      "cols_before": 33,
+      "cols_after": 33
+    }
+  ]
+}
