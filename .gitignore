@@ -1,0 +1,23 @@
+# Data berukuran besar & artefak biner lokal (tidak diunggah ke GitHub)
+data/raw/
+data/clean/
+data/analytics/
+data/tmp_smoke/
+tools/
+
+# Cache & file sementara Python / Spark
+**/__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+
+# Kredensial & environment lokal
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key

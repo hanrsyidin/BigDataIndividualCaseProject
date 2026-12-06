@@ -1,0 +1,17 @@
+name: bigdata
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - openjdk=17
+  - pyspark=3.5.3
+  - pyarrow
+  - pandas
+  - numpy
+  - plotly
+  - streamlit
+  - matplotlib
+  - seaborn
+  - python-docx
+  - requests
+  - psutil
