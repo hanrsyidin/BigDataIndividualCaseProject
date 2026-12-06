@@ -1,0 +1,390 @@
+{
+  "dataset_name": "Hospital Inpatient Discharges (SPARCS De-Identified): 2021",
+  "provider": "New York State Department of Health (Health Data NY)",
+  "landing_page_url": "https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/tg3i-cinn",
+  "download_url": "https://health.data.ny.gov/api/views/tg3i-cinn/rows.csv?accessType=DOWNLOAD",
+  "dataset_id": "tg3i-cinn",
+  "acquired_at": "2026-12-06T17:51:44+07:00",
+  "file_size_bytes": 831143241,
+  "file_size_mb_decimal": 831.14,
+  "file_size_mib": 792.64,
+  "row_count": 2135260,
+  "column_count": 33,
+  "discharge_year_counts": {
+    "2021": 2135260
+  },
+  "health_service_area_counts": {
+    "New York City": 948517,
+    "<EMPTY>": 5214,
+    "Hudson Valley": 230551,
+    "Central NY": 147567,
+    "Long Island": 341506,
+    "Capital/Adirond": 146581,
+    "Finger Lakes": 143503,
+    "Western NY": 144114,
+    "Southern Tier": 27707
+  },
+  "los_120_plus_count": 1575,
+  "columns_profile": [
+    {
+      "index": 1,
+      "name": "Hospital Service Area",
+      "empty_count": 5214,
+      "empty_pct": 0.2442,
+      "sample_values": [
+        "New York City",
+        "Hudson Valley",
+        "Central NY"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Hospital County",
+      "empty_count": 5214,
+      "empty_pct": 0.2442,
+      "sample_values": [
+        "Bronx",
+        "Manhattan",
+        "Kings"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Operating Certificate Number",
+      "empty_count": 6663,
+      "empty_pct": 0.312,
+      "sample_values": [
+        "7000006",
+        "7002001",
+        "7001009"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Permanent Facility Id",
+      "empty_count": 5214,
+      "empty_pct": 0.2442,
+      "sample_values": [
+        "001169",
+        "001168",
+        "003058"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Facility Name",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "Montefiore Medical Center - Henry & Lucy Moses Div",
+        "Montefiore Medical Center-Wakefield Hospital",
+        "Montefiore Med Center - Jack D Weiler Hosp of A Einstein College Div"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Age Group",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "70 or Older",
+        "50 to 69",
+        "18 to 29"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Zip Code - 3 digits",
+      "empty_count": 40246,
+      "empty_pct": 1.8848,
+      "sample_values": [
+        "104",
+        "105",
+        "112"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Gender",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "M",
+        "F",
+        "U"
+      ]
+    },
+    {
+      "index": 9,
+      "name": "Race",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "Other Race",
+        "White",
+        "Black/African American"
+      ]
+    },
+    {
+      "index": 10,
+      "name": "Ethnicity",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "Spanish/Hispanic",
+        "Not Span/Hispanic",
+        "Unknown"
+      ]
+    },
+    {
+      "index": 11,
+      "name": "Length of Stay",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "27",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "index": 12,
+      "name": "Type of Admission",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "Emergency",
+        "Newborn",
+        "Elective"
+      ]
+    },
+    {
+      "index": 13,
+      "name": "Patient Disposition",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "Home w/ Home Health Services",
+        "Home or Self Care",
+        "Left Against Medical Advice"
+      ]
+    },
+    {
+      "index": 14,
+      "name": "Discharge Year",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "2021"
+      ]
+    },
+    {
+      "index": 15,
+      "name": "CCSR Diagnosis Code",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "INF012",
+        "NVS005",
+        "PRG016"
+      ]
+    },
+    {
+      "index": 16,
+      "name": "CCSR Diagnosis Description",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "COVID-19",
+        "Multiple sclerosis",
+        "Previous C-section"
+      ]
+    },
+    {
+      "index": 17,
+      "name": "CCSR Procedure Code",
+      "empty_count": 583187,
+      "empty_pct": 27.3122,
+      "sample_values": [
+        "OTR004",
+        "PGN003",
+        "ADM017"
+      ]
+    },
+    {
+      "index": 18,
+      "name": "CCSR Procedure Description",
+      "empty_count": 583187,
+      "empty_pct": 27.3122,
+      "sample_values": [
+        "ISOLATION PROCEDURES",
+        "CESAREAN SECTION",
+        "ADMINISTRATION OF NUTRITIONAL AND ELECTROLYTIC SUBSTANCES"
+      ]
+    },
+    {
+      "index": 19,
+      "name": "APR DRG Code",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "137",
+        "043",
+        "540"
+      ]
+    },
+    {
+      "index": 20,
+      "name": "APR DRG Description",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "MAJOR RESPIRATORY INFECTIONS AND INFLAMMATIONS",
+        "MULTIPLE SCLEROSIS, OTHER DEMYELINATING DISEASE AND INFLAMMATORY NEUROPATHIES",
+        "CESAREAN SECTION WITHOUT STERILIZATION"
+      ]
+    },
+    {
+      "index": 21,
+      "name": "APR MDC Code",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "04",
+        "01",
+        "14"
+      ]
+    },
+    {
+      "index": 22,
+      "name": "APR MDC Description",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "DISEASES AND DISORDERS OF THE RESPIRATORY SYSTEM",
+        "DISEASES AND DISORDERS OF THE NERVOUS SYSTEM",
+        "PREGNANCY, CHILDBIRTH AND THE PUERPERIUM"
+      ]
+    },
+    {
+      "index": 23,
+      "name": "APR Severity of Illness Code",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "index": 24,
+      "name": "APR Severity of Illness Description",
+      "empty_count": 589,
+      "empty_pct": 0.0276,
+      "sample_values": [
+        "Major",
+        "Moderate",
+        "Minor"
+      ]
+    },
+    {
+      "index": 25,
+      "name": "APR Risk of Mortality",
+      "empty_count": 589,
+      "empty_pct": 0.0276,
+      "sample_values": [
+        "Extreme",
+        "Minor",
+        "Major"
+      ]
+    },
+    {
+      "index": 26,
+      "name": "APR Medical Surgical Description",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "Medical",
+        "Surgical",
+        "Not Applicable"
+      ]
+    },
+    {
+      "index": 27,
+      "name": "Payment Typology 1",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "Medicare",
+        "Private Health Insurance",
+        "Medicaid"
+      ]
+    },
+    {
+      "index": 28,
+      "name": "Payment Typology 2",
+      "empty_count": 1097001,
+      "empty_pct": 51.3755,
+      "sample_values": [
+        "Medicaid",
+        "Private Health Insurance",
+        "Medicare"
+      ]
+    },
+    {
+      "index": 29,
+      "name": "Payment Typology 3",
+      "empty_count": 1803108,
+      "empty_pct": 84.4444,
+      "sample_values": [
+        "Self-Pay",
+        "Medicaid",
+        "Private Health Insurance"
+      ]
+    },
+    {
+      "index": 30,
+      "name": "Birth Weight",
+      "empty_count": 1925333,
+      "empty_pct": 90.1686,
+      "sample_values": [
+        "03100",
+        "03500",
+        "04800"
+      ]
+    },
+    {
+      "index": 31,
+      "name": "Emergency Department Indicator",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "index": 32,
+      "name": "Total Charges",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "320922.43",
+        "61665.22",
+        "42705.34"
+      ]
+    },
+    {
+      "index": 33,
+      "name": "Total Costs",
+      "empty_count": 0,
+      "empty_pct": 0.0,
+      "sample_values": [
+        "60241.34",
+        "9180.69",
+        "11366.5"
+      ]
+    }
+  ]
+}
